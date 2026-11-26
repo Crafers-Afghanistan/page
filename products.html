@@ -4,6 +4,19 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#21100a" />
+    <meta name="description" content="محصولات و شکلات‌های ویژه کرافِرز افغانستان را ببینید." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fa_AF" />
+    <meta property="og:title" content="محصولات | کرافِرز افغانستان" />
+    <meta property="og:description" content="محصولات و شکلات‌های ویژه کرافِرز افغانستان را ببینید." />
+    <meta property="og:image" content="https://raw.githubusercontent.com/Crafers-Afghanistan/page/main/assets/logo/social-preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="لوگوی کرافِرز افغانستان" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="محصولات | کرافِرز افغانستان" />
+    <meta name="twitter:description" content="محصولات و شکلات‌های ویژه کرافِرز افغانستان را ببینید." />
+    <meta name="twitter:image" content="https://raw.githubusercontent.com/Crafers-Afghanistan/page/main/assets/logo/social-preview.jpg" />
     <link rel="icon" href="assets/logo/logo.jpeg" type="image/jpeg" />
     <title>محصولات | کرافترز افغانستان</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -3060,14 +3073,28 @@
           });
         });
         updateScrollTopButton();
+        function normalizeSearchText(value) {
+          return value
+            .toLocaleLowerCase()
+            .replace(/[كڪ]/g, "ک")
+            .replace(/[يى]/g, "ی")
+            .replace(/[ًٌٍَُِّْـ]/g, "")
+            .replace(/[\u200c\u200f\u202a-\u202e]/g, "")
+            .replace(/\s+/g, " ")
+            .trim();
+        }
         function render() {
-          const query = input.value.trim().toLocaleLowerCase();
+          const query = normalizeSearchText(input.value);
           let visible = 0;
           cards.forEach((card) => {
             const matchesCategory =
               !category || query || card.dataset.category === category;
-            const matchesText =
-              !query || card.textContent.toLocaleLowerCase().includes(query);
+            const searchableText = normalizeSearchText(
+              `${card.textContent} ${[...card.querySelectorAll("img[alt]")]
+                .map((image) => image.alt)
+                .join(" ")}`,
+            );
+            const matchesText = !query || searchableText.includes(query);
             card.hidden = !(matchesCategory && matchesText);
             if (!card.hidden) visible++;
           });
